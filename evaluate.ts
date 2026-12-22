@@ -5,7 +5,12 @@ type Sources = {
 	companies: (term: string) => Promise<string>;
 	domains: (name: string, extensions: string[]) => Promise<string>;
 };
-type Marks = Awaited<ReturnType<typeof scan>> & { cached?: boolean; quotaAtFetch?: string };
+type Marks = Awaited<ReturnType<typeof scan>> & {
+	cached?: boolean;
+	quotaAtFetch?: string;
+	searches?: number;
+	logins?: number;
+};
 type Company = { denomination?: string; siren?: string };
 type Domain = { domain: string; status: string; reason: string };
 async function read<T>(job: () => Promise<string>, parse: (data: Record<string, unknown>) => T) {

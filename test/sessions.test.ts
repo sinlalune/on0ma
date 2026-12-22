@@ -11,7 +11,7 @@ test("PI: two searches, one login, bounded 401 recovery and TTL", async () => {
 		status = 200;
 	const search = () =>
 		run(
-			{ provider: "pi", operation: "search", term: "DEMO" },
+			{ provider: "pi", operation: "search", term: "DEMO", scanOptions: { term: "DEMO" } },
 			async () => {
 				reads++;
 				return user;
@@ -28,8 +28,9 @@ test("PI: two searches, one login, bounded 401 recovery and TTL", async () => {
 			},
 			state,
 		);
-	await search();
-	await search();
+	const first = JSON.parse(await search()),
+		second = JSON.parse(await search());
+	assert.deepEqual([first.searches, first.logins, second.searches, second.logins], [1, 1, 1, 0]);
 	assert.equal(reads, 1);
 	assert.equal(searches, 2);
 	status = 401;
