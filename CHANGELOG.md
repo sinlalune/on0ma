@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.9]
+
+Comparateur : nombre de SIREN distincts, résultats RNE dépliables et signalement des décomptes partiels.
+
 ## [0.1.8]
 
 Pas de relance automatique sur HTTP 405. Compteurs de recherches et connexions PI, cache respecté sur nouvel essai.

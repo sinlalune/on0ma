@@ -1,4 +1,5 @@
 import { collections, type Scan, scan } from "./engine.ts";
+import { collectCompanies, pageSize } from "./rne.ts";
 import { clear, emptySession, type Session } from "./sessions.ts";
 
 const PI = "https://api-gateway.inpi.fr";
@@ -143,16 +144,16 @@ export async function run(
 	try {
 		if (!reused) await login();
 		if (provider === "rne") {
-			const token = session.bearer;
 			if (operation === "test") return "Connexion RNE réussie";
-			return summary(
-				await (
-					await call(
-						`/companies?${new URLSearchParams({ companyName: term, pageSize: "5", page: "1" })}`,
-						undefined,
-						token,
-					)
-				).json(),
+			return JSON.stringify(
+				await collectCompanies(async (page) => {
+					const params = new URLSearchParams({
+						companyName: term,
+						pageSize: String(pageSize),
+						page: String(page),
+					});
+					return (await call(`/companies?${params}`, undefined, session.bearer)).json();
+				}),
 			);
 		}
 		if (operation === "test") return `Accès Marques confirmé${quota}`;

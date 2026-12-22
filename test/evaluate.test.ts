@@ -7,7 +7,7 @@ test("erreur INPI distincte de zéro, autres sources conservées", async () => {
 		{ term: "mot0s", extensions: ["fr"] },
 		{
 			marks: async () => "HTTP 500",
-			companies: async () => '{"extrait":[]}',
+			companies: async () => '{"extrait":[],"count":0,"incomplete":false}',
 			domains: async () => '{"rows":[{"status":"unknown"}]}',
 		},
 	);
@@ -24,7 +24,7 @@ test("sans RDAP ni variantes, aucun envoi au registre", async () => {
 		{ term: "mot0s", extensions: [], variants: false },
 		{
 			marks: async () => '{"total":0,"rows":[]}',
-			companies: async () => '{"extrait":[]}',
+			companies: async () => '{"extrait":[],"count":0,"incomplete":false}',
 			domains: async () => {
 				calls++;
 				return "";

@@ -11,7 +11,9 @@ type Marks = Awaited<ReturnType<typeof scan>> & {
 	searches?: number;
 	logins?: number;
 };
-type Company = { denomination?: string; siren?: string };
+
+import type { Company } from "./rne.ts";
+
 type Domain = { domain: string; status: string; reason: string };
 async function read<T>(job: () => Promise<string>, parse: (data: Record<string, unknown>) => T) {
 	try {
@@ -48,10 +50,16 @@ export async function evaluate({ extensions, ...options }: Options, src: Sources
 					() => src.companies(term),
 					(d) => {
 						if (!Array.isArray(d.extrait)) throw Error();
-						return d.extrait as Company[];
+						if (
+							d.count !== d.extrait.length ||
+							typeof d.incomplete !== "boolean" ||
+							d.extrait.some((x) => !/^\d{9}$/.test(x?.siren))
+						)
+							throw Error();
+						return { rows: d.extrait as Company[], incomplete: d.incomplete };
 					},
 				);
-				results.push({ term, ...result });
+				results.push({ term, error: result.error, data: result.data?.rows, incomplete: result.data?.incomplete });
 				if (result.error) break;
 			}
 			return results;
@@ -74,7 +82,10 @@ export async function evaluate({ extensions, ...options }: Options, src: Sources
 		at: new Date().toISOString(),
 		marks,
 		companies,
-		rneLimitPerName: 5,
+		companyCount: companies.some((c) => c.data)
+			? new Set(companies.flatMap((c) => c.data?.map((x) => x.siren) ?? [])).size
+			: null,
+		companiesIncomplete: companies.some((c) => !c.data || c.incomplete),
 		domains,
 	};
 }

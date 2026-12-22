@@ -9,7 +9,7 @@ Plugin indépendant pour **Pi Roam** qui compare des noms de marque. Il rapproch
 Prérequis : Pi Roam démarré, Git et droits d’installation sur le serveur. Conserver le répertoire cloné : Pi utilise cette source locale.
 
 ```sh
-git clone --branch v0.1.8 https://github.com/sinlalune/on0ma.git
+git clone --branch v0.1.9 https://github.com/sinlalune/on0ma.git
 cd on0ma
 pi-roam plugin install "$PWD"
 ```
@@ -24,7 +24,7 @@ Pi Roam distingue les panneaux par identifiant de plugin. Ne pas remplacer direc
 
 Les recherches sont envoyées aux services sélectionnés. Ne jamais coller d’identifiants dans la conversation ni joindre de cookies à un ticket. Les résultats renvoyés aux agents peuvent apparaître dans les conversations. Utiliser une session privée de confiance.
 
-Créer un panneau avec `toure__on0ma__inpi__make` dans une session de confiance. Administrateurs humains : enregistrer, tester ou supprimer chaque compte séparément. Éditeurs et agents admis : `run` avec id du panneau, provider pi ou rne, operation test (term vide) ou search (nom simple). PI accepte aussi notice, xml (FR1234567), number (1234567). Seule la première page est résumée. Ce diagnostic ne prouve pas la disponibilité juridique. Les appels réseau consomment du quota. Aucune relance automatique sur HTTP 405. Les compteurs de recherches et de connexions ne mesurent pas les unités facturées par le serveur. Ne pas partager le panneau avec des éditeurs non autorisés.
+Créer un panneau avec `toure__on0ma__inpi__make` dans une session de confiance. Administrateurs humains : enregistrer, tester ou supprimer chaque compte séparément. Éditeurs et agents admis : `run` avec id du panneau, provider pi ou rne, operation test (term vide) ou search (nom simple). PI accepte aussi notice, xml (FR1234567), number (1234567). Pour les marques, seule la première page est résumée. Ce diagnostic ne prouve pas la disponibilité juridique. Les appels réseau consomment du quota. Aucune relance automatique sur HTTP 405. Les compteurs de recherches et de connexions ne mesurent pas les unités facturées par le serveur. Ne pas partager le panneau avec des éditeurs non autorisés.
 
 Les identifiants sont dans le coffre Pi, pas dans les outils. Sessions côté serveur en mémoire par panneau et API, réutilisées au plus 10 min. Un test force la connexion ; une 401 sur session réutilisée autorise une seule reconnexion. Remplacement et suppression invalident la session locale. Pause sur HTTP 429 ou quota nul, selon Retry-After (sinon 60 s). Supprimer efface la connexion locale sans révoquer les sessions distantes.
 
@@ -40,7 +40,7 @@ Les identifiants sont dans le coffre Pi, pas dans les outils. Sessions côté se
 
 ## Comparaison
 
-Vue On0ma : un seul nom alphanumérique à la fois, douze recherches locales à la vue. L’outil `evaluate` accepte les paramètres de `scan` plus `extensions` (liste vide pour désactiver RDAP). Par défaut les statuts clos identifiés sont écartés. Le RNE ne montre que les cinq premiers résultats par graphie (nom saisi et variante 0 → O). Les erreurs restent propres à chaque source. Le tableau n’est pas synchronisé avec les recherches des agents.
+Vue On0ma : un seul nom alphanumérique à la fois, douze recherches locales à la vue. L’outil `evaluate` accepte les paramètres de `scan` plus `extensions` (liste vide pour désactiver RDAP). Par défaut les statuts clos identifiés sont écartés. RNE : cinq pages maximum de 100 par graphie, cinq lignes visibles puis liste dépliable. Décompte par SIREN unique toutes graphies confondues, partiel si nécessaire. Recherche « contient », sans filtre de statut. Les erreurs restent propres à chaque source. Le tableau n’est pas synchronisé avec les recherches des agents.
 
 ## Développement
 
