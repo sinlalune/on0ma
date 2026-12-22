@@ -1,6 +1,6 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "toure.on0ma",
+	"name": "toure.onoma",
 	"version": "0.1.7",
 	"title": "On0ma",
 	"description": "Connexions INPI et recherche de marques et d’entreprises."
