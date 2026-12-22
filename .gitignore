@@ -1,0 +1,9 @@
+node_modules/
+.env*
+*.log
+*.csv
+*.pdf
+*.sqlite*
+*.db
+cookies*.txt
+.DS_Store
