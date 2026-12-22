@@ -29,7 +29,7 @@ test("RNE: bearer, pas de données de compte", async () => {
 	const result = await run({ provider: "rne", operation: "search", term: "MOTOS" }, credentials, async (url, opts) => {
 		if (String(url).endsWith("/login")) return Response.json({ token: "demo" });
 		assert.equal(new Headers(opts?.headers).get("authorization"), "Bearer demo");
-		return Response.json([{ denomination: "MOTOS", email: "private" }]);
+		return Response.json([{ siren: "123456789", denomination: "MOTOS", email: "private" }]);
 	});
 	assert.match(result, /MOTOS/);
 	assert.doesNotMatch(result, /demo|private/);

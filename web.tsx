@@ -229,6 +229,7 @@ function Compare({ held }: Pick<Props, "held">) {
 									<th>Classes</th>
 									<th>Marques retenues</th>
 									<th>Graphies exactes</th>
+									<th>Entreprises</th>
 									<th>Domaines non trouvés</th>
 								</tr>
 							</thead>
@@ -247,6 +248,7 @@ function Compare({ held }: Pick<Props, "held">) {
 													: "Erreur"}
 											</td>
 											<td>{r.marks.data?.exact ?? "—"}</td>
+											<td>{countLabel(r)}</td>
 											<td>
 												{d
 													? d
@@ -325,14 +327,27 @@ function Details({ r, retry, busy }: { r: Report; retry: () => void; busy: boole
 					</div>
 				</>
 			)}
-			<h4>INPI · Entreprises (5 premiers résultats par graphie)</h4>
+			<h4>INPI · Entreprises : {countLabel(r)}</h4>
+			<small>
+				Dénominations contenant le nom recherché. Chaque SIREN compte une fois, toutes graphies confondues.
+			</small>
+			{r.companiesIncomplete && (
+				<p>Décompte incomplet : limite de pages, fiches non identifiées, doublons ou erreur RNE.</p>
+			)}
 			{r.companies.map((c) => (
-				<p key={c.term}>
-					{c.term} :{" "}
-					{c.error ??
-						(c.data?.map((x) => `${x.denomination ?? "Sans nom"} ${x.siren ?? ""}`).join(" · ") ||
-							"Aucune fiche affichable")}
-				</p>
+				<section key={c.term}>
+					<p>
+						<strong>{c.term}</strong> ·{" "}
+						{c.error ?? (c.incomplete ? `au moins ${c.data?.length} (partiel)` : c.data?.length)}
+					</p>
+					{c.data?.slice(0, 5).map(companyLine)}
+					{c.data && c.data.length > 5 && (
+						<details>
+							<summary style={{ cursor: "pointer" }}>Voir les {c.data.length - 5} autres fiches</summary>
+							<div style={{ maxHeight: 280, overflow: "auto" }}>{c.data.slice(5).map(companyLine)}</div>
+						</details>
+					)}
+				</section>
 			))}
 			<h4>Domaines · RDAP</h4>
 			{!r.domains
@@ -344,5 +359,18 @@ function Details({ r, retry, busy }: { r: Report; retry: () => void; busy: boole
 						</div>
 					)))}
 		</details>
+	);
+}
+
+function countLabel(r: Report) {
+	if (r.companyCount === null) return "Erreur";
+	if (!r.companiesIncomplete) return r.companyCount;
+	return r.companyCount ? `≥ ${r.companyCount} (partiel)` : "Indéterminé";
+}
+function companyLine(x: { siren: string; denomination?: string }) {
+	return (
+		<div key={x.siren}>
+			{x.denomination || "Dénomination non fournie"} · {x.siren}
+		</div>
 	);
 }

@@ -16,7 +16,7 @@ export default defineFacet((_host, self) => {
 			defineTool({
 				name: "evaluate",
 				description:
-					"Screen one simple name via INPI FR/EU marks, RNE (first 5 per spelling) and public RDAP (extensions [] skips external domain checks). Consumes quota. Variants O/0 enabled, excludeClosed defaults true. Not legal or purchase clearance.",
+					"Screen one simple name via INPI FR/EU marks, RNE (up to 500 records per spelling, unique SIREN count) and public RDAP (extensions [] skips external domain checks). Consumes quota. Variants O/0 enabled, excludeClosed defaults true. Not legal or purchase clearance.",
 				parameters: obj({ id: Id, ...scanInput, extensions: domainInput.extensions }),
 				structuredOutputSchema: obj({ result: str() }),
 				execute: async ({ id, ...args }, _, context) =>
@@ -86,7 +86,7 @@ export default defineFacet((_host, self) => {
 			defineTool({
 				name: "run",
 				description:
-					"Read INPI, consuming account quota. pi or rne: test with empty term, search by simple name. pi only: notice or xml with FR1234567; number with 1234567. First page only, not a clearance. No secrets.",
+					"Read INPI, consuming account quota. pi or rne: test with empty term, search by simple name. pi only: notice or xml with FR1234567; number with 1234567. PI first page only; RNE up to 5 pages, not a clearance. No secrets.",
 				parameters: obj({ id: Id, ...input }),
 				structuredOutputSchema: obj({ result: str() }),
 				execute: async ({ id, ...args }, _, context) =>
