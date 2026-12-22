@@ -270,7 +270,7 @@ function Compare({ held }: Pick<Props, "held">) {
 							busy={action.pending}
 							retry={() =>
 								action.run(async (ctx) => {
-									const marks = await readMarks({ ...r.options, fresh: true }, (opts) =>
+									const marks = await readMarks({ ...r.options, fresh: false }, (opts) =>
 										research.scan(opts, ctx),
 									);
 									update((old) => old.map((item) => (item === r ? { ...item, marks } : item)));
@@ -310,8 +310,10 @@ function Details({ r, retry, busy }: { r: Report; retry: () => void; busy: boole
 					</p>
 					<small>
 						{m.query} · {m.at}
-						{m.cached ? " (cache)" : ""}
-						{m.quotaAtFetch}
+						<br />
+						{m.cached
+							? "Cache · Aucun appel Marques"
+							: `Requêtes de recherche : ${m.searches} · Connexions PI : ${m.logins}${m.quotaAtFetch ?? ""}`}
 					</small>
 					<div style={{ maxHeight: 240, overflow: "auto" }}>
 						{m.rows.map((x) => (

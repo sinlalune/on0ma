@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.8]
+
+Pas de relance automatique sur HTTP 405. Compteurs de recherches et connexions PI, cache respecté sur nouvel essai.
+
 ## [0.1.7]
 
 On0ma : nouveau nom et identifiant `toure.on0ma`. Pour les panneaux existants, voir le mode de compatibilité dans le README.

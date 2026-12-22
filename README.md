@@ -9,7 +9,7 @@ Plugin indépendant pour **Pi Roam** qui compare des noms de marque. Il rapproch
 Prérequis : Pi Roam démarré, Git et droits d’installation sur le serveur. Conserver le répertoire cloné : Pi utilise cette source locale.
 
 ```sh
-git clone --branch v0.1.7 https://github.com/sinlalune/on0ma.git
+git clone --branch v0.1.8 https://github.com/sinlalune/on0ma.git
 cd on0ma
 pi-roam plugin install "$PWD"
 ```
@@ -24,7 +24,7 @@ Pi Roam distingue les panneaux par identifiant de plugin. Ne pas remplacer direc
 
 Les recherches sont envoyées aux services sélectionnés. Ne jamais coller d’identifiants dans la conversation ni joindre de cookies à un ticket. Les résultats renvoyés aux agents peuvent apparaître dans les conversations. Utiliser une session privée de confiance.
 
-Créer un panneau avec `toure__on0ma__inpi__make` dans une session de confiance. Administrateurs humains : enregistrer, tester ou supprimer chaque compte séparément. Éditeurs et agents admis : `run` avec id du panneau, provider pi ou rne, operation test (term vide) ou search (nom simple). PI accepte aussi notice, xml (FR1234567), number (1234567). Seule la première page est résumée. Ce diagnostic ne prouve pas la disponibilité juridique. Les appels réseau consomment du quota. Une seule relance automatique de la recherche Marques sur 405 Allow GET si le quota le permet. Ne pas partager le panneau avec des éditeurs non autorisés.
+Créer un panneau avec `toure__on0ma__inpi__make` dans une session de confiance. Administrateurs humains : enregistrer, tester ou supprimer chaque compte séparément. Éditeurs et agents admis : `run` avec id du panneau, provider pi ou rne, operation test (term vide) ou search (nom simple). PI accepte aussi notice, xml (FR1234567), number (1234567). Seule la première page est résumée. Ce diagnostic ne prouve pas la disponibilité juridique. Les appels réseau consomment du quota. Aucune relance automatique sur HTTP 405. Les compteurs de recherches et de connexions ne mesurent pas les unités facturées par le serveur. Ne pas partager le panneau avec des éditeurs non autorisés.
 
 Les identifiants sont dans le coffre Pi, pas dans les outils. Sessions côté serveur en mémoire par panneau et API, réutilisées au plus 10 min. Un test force la connexion ; une 401 sur session réutilisée autorise une seule reconnexion. Remplacement et suppression invalident la session locale. Pause sur HTTP 429 ou quota nul, selon Retry-After (sinon 60 s). Supprimer efface la connexion locale sans révoquer les sessions distantes.
 

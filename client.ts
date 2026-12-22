@@ -60,7 +60,9 @@ export async function run(
 	const load = async () => (typeof credentials === "function" ? credentials() : credentials);
 	let stage = "Initialisation";
 	let quota = "";
-	let retried = false;
+	let searches = 0,
+		logins = 0;
+	const usage = () => ` · Requêtes de recherche : ${searches} · Connexions PI : ${logins}`;
 	async function call(path: string, body?: object, bearer?: string, xml = false): Promise<Response> {
 		if (session.blockedUntil > Date.now()) throw new Failure("Quota INPI : pause temporaire");
 		stage = path.split("?")[0];
@@ -72,6 +74,8 @@ export async function run(
 			const xsrf = cookies.get("XSRF-TOKEN");
 			if (xsrf) headers.set("X-XSRF-TOKEN", xsrf);
 		}
+		if (path === "/services/apidiffusion/api/marques/search") searches++;
+		if (path === "/auth/login") logins++;
 		const res = await send((provider === "pi" ? PI : RNE) + path, {
 			method: body ? "POST" : "GET",
 			headers,
@@ -98,19 +102,6 @@ export async function run(
 					await login();
 					return call(path, body, session.bearer, xml);
 				}
-			}
-			// Only replay this read-only POST once; never retry login, quota or auth failures.
-			if (
-				!retried &&
-				path === "/services/apidiffusion/api/marques/search" &&
-				body &&
-				res.status === 405 &&
-				res.headers.get("allow")?.trim() === "GET" &&
-				(session.quota === undefined || session.quota > 1)
-			) {
-				retried = true;
-				await new Promise((resolve) => setTimeout(resolve, 750));
-				return call(path, body, bearer, xml);
 			}
 			if (path === "/services/apidiffusion/api/marques/search" && res.status === 405)
 				throw new Failure(
@@ -184,7 +175,7 @@ export async function run(
 		}
 		if (scanOptions) {
 			const result = await scan(scanOptions, async (body) => (await call(`${prefix}search`, body)).json());
-			return JSON.stringify({ ...result, quotaAtFetch: quota });
+			return JSON.stringify({ ...result, quotaAtFetch: quota, searches, logins });
 		}
 		const query = operation === "number" ? `[ApplicationNumber=${term}]` : `[Mark_Exp=${term.trim()}]`;
 		const response = await call(`${prefix}search`, {
@@ -207,6 +198,10 @@ export async function run(
 			}) + quota
 		);
 	} catch (error) {
-		return (error instanceof Failure ? error.message : `${stage} : connexion ou format de réponse inattendu`) + quota;
+		return (
+			(error instanceof Failure ? error.message : `${stage} : connexion ou format de réponse inattendu`) +
+			quota +
+			(provider === "pi" && operation === "search" ? usage() : "")
+		);
 	}
 }

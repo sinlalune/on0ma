@@ -70,7 +70,7 @@ test("PI: session_token requis en diffusion et champs nom/valeur", async () => {
 	assert.match(result, /MOTOS/);
 	assert.doesNotMatch(result, /demo|private/);
 });
-test("405 Allow GET : rejoue seulement la recherche POST une fois, pas la connexion", async () => {
+test("405 Allow GET : aucune relance automatique", async () => {
 	let logins = 0,
 		searches = 0;
 	const r = await run({ provider: "pi", operation: "search", term: "DEMO" }, credentials, async (url, o) => {
@@ -86,6 +86,7 @@ test("405 Allow GET : rejoue seulement la recherche POST une fois, pas la connex
 		return new Response(null, { status: 405, headers: { Allow: "GET" } });
 	});
 	assert.equal(logins, 1);
-	assert.equal(searches, 2);
+	assert.equal(searches, 1);
+	assert.match(r, /Requêtes de recherche : 1 · Connexions PI : 1/);
 	assert.match(r, /HTTP 405/);
 });

@@ -70,7 +70,7 @@ export default defineFacet((host) => {
 						const key = JSON.stringify([thing, query, !!args.excludeClosed]);
 						const hit = cache.get(key);
 						if (!args.fresh && hit && hit.until > Date.now())
-							return JSON.stringify({ ...JSON.parse(hit.result), cached: true });
+							return JSON.stringify({ ...JSON.parse(hit.result), cached: true, searches: 0, logins: 0 });
 						const result = await run(
 							{ provider: "pi", operation: "search", term: args.term, scanOptions: args },
 							() =>
