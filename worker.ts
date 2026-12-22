@@ -11,7 +11,7 @@ import { domainInput, Id, Inpi, input, scanInput } from "./contract.ts";
 import { evaluate } from "./evaluate.ts";
 export default defineFacet((_host, self) => {
 	thingTools(self, Inpi, {
-		description: "Onoma · INPI. No credentials in tools.",
+		description: "On0ma · INPI. No credentials in tools.",
 		tools: ({ here }) => [
 			defineTool({
 				name: "evaluate",
@@ -72,13 +72,13 @@ export default defineFacet((_host, self) => {
 			}),
 			defineTool({
 				name: "make",
-				description: "Create an empty Onoma INPI connection panel in the session or specified workspace.",
+				description: "Create an empty On0ma INPI connection panel in the session or specified workspace.",
 				parameters: obj({ workspace: opt(WorkspaceId) }),
 				structuredOutputSchema: obj({ id: Id }),
 				execute: async ({ workspace }, _, context) =>
 					answered({
 						id: await chord(
-							(ctx) => makeAsAgents(here, workspace, Inpi, { name: "Onoma · INPI", input: {} }, ctx),
+							(ctx) => makeAsAgents(here, workspace, Inpi, { name: "On0ma · INPI", input: {} }, ctx),
 							context,
 						),
 					}),

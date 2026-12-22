@@ -5,10 +5,10 @@ import { run } from "./client.ts";
 import { Inpi } from "./contract.ts";
 import { domains } from "./domains.ts";
 import { plan } from "./engine.ts";
-import { onomaPlugin } from "./plugin.ts";
+import { on0maPlugin } from "./plugin.ts";
 import { clear, pool } from "./sessions.ts";
 
-const Tokens = onomaPlugin.thingValue(Inpi, "tokens", {
+const Tokens = on0maPlugin.thingValue(Inpi, "tokens", {
 	version: 1,
 	schema: obj({ pi: str(), rne: str() }),
 	empty: { pi: "", rne: "" },

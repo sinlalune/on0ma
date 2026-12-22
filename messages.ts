@@ -1,9 +1,9 @@
-import { onomaPlugin } from "./plugin.ts";
+import { on0maPlugin } from "./plugin.ts";
 
 const labels = {
 	domains: "Registres de domaines",
-	title: "Onoma · INPI",
+	title: "On0ma · INPI",
 	use: "Recherches INPI",
 	manage: "Gérer les connexions",
 };
-export const messages = onomaPlugin.messages({ en: labels, de: labels });
+export const messages = on0maPlugin.messages({ en: labels, de: labels });

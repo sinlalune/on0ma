@@ -17,7 +17,7 @@ function Screen({ held }: Props) {
 	return (
 		<div style={{ overflow: "auto", height: "100%" }}>
 			<main style={{ maxWidth: 840, margin: "auto", padding: 24 }}>
-				<small>ONOMA　/　INPI</small>
+				<small>ON0MA　/　INPI</small>
 				<Compare held={held} />
 				<details style={{ marginTop: 24 }}>
 					<summary style={{ cursor: "pointer" }}>

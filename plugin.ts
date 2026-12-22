@@ -4,4 +4,4 @@
 import { plugin } from "@earendil-works/pi-roam/v1";
 
 // The maker of the plugin's names.
-export const onomaPlugin = plugin("toure.onoma");
+export const on0maPlugin = plugin("toure.on0ma");

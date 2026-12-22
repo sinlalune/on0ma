@@ -1,14 +1,14 @@
 import { arr, bool, editor, type IdOf, int, method, obj, oneOf, opt, str } from "@earendil-works/pi-roam/v1";
 import { messages } from "./messages.ts";
-import { onomaPlugin } from "./plugin.ts";
-export const View = onomaPlugin.view("inpi");
+import { on0maPlugin } from "./plugin.ts";
+export const View = on0maPlugin.view("inpi");
 export const provider = oneOf("pi", "rne");
 export const input = {
 	provider,
 	operation: oneOf("test", "search", "notice", "xml", "number"),
 	term: str({ max: 100 }),
 };
-const V1 = onomaPlugin.thing("inpi", {
+const V1 = on0maPlugin.thing("inpi", {
 	version: 1,
 	make: { atLeast: editor },
 	state: { configured: obj({ pi: bool(), rne: bool() }) },

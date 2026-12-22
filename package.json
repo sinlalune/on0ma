@@ -1,6 +1,6 @@
 {
-	"name": "toure-onoma",
-	"version": "0.1.6",
+	"name": "toure-on0ma",
+	"version": "0.1.7",
 	"type": "module",
 	"exports": {
 		"./contract": "./contract.ts"
@@ -26,6 +26,6 @@
 	"description": "Pi Roam plugin for French and EU trademark screening, French company names and RDAP domain checks.",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/sinlalune/onoma.git"
+		"url": "git+https://github.com/sinlalune/on0ma.git"
 	}
 }

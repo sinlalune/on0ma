@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.7]
+
+On0ma : nouveau nom et identifiant `toure.on0ma`. Pour les panneaux existants, voir le mode de compatibilité dans le README.
+
 ## [0.1.6]
 
 Sessions en mémoire par panneau et API, renouvellement borné, temporisation des quotas.
